@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Nguyễn Minh Huy</title>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #0f172a;
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER / NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 8%;
+      background: #0f172a;
+      color: #e5e7eb;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #e5e7eb;
+    }
+
+    .logo-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #1d4ed8);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-cta {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #38bdf8;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #e5e7eb;
+      margin-left: 12px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 70px 8% 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top left, #38bdf8 0, transparent 50%),
+                  radial-gradient(circle at bottom right, #a855f7 0, transparent 55%),
+                  linear-gradient(135deg, #0f172a, #1f2937);
+      color: #e5e7eb;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .profile-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+      border: 3px solid rgba(248, 250, 252, 0.9);
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #f9fafb;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.6);
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero-subinfo {
+      font-size: 1rem;
+      color: #d1d5db;
+      margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .social-links a {
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.6);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .hero-upload-btn {
+      margin-top: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.4);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-upload-btn:hover {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+
+    .btn-secondary:hover {
+      border-color: #9ca3af;
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    /* FEATURES SECTION */
+    .features-wrapper {
+      padding: 40px 8% 60px;
+    }
+
+    .features-title {
+      text-align: center;
+      margin-bottom: 26px;
+      color: #111827;
+    }
+
+    .features-title h2 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .features-title p {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+      border-color: #38bdf8;
+    }
+
+    .feature .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .feature p {
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .contact-form-wrapper {
+      max-width: 1000px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .contact-form {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .contact-form h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .contact-form label {
+      font-size: 0.9rem;
+      color: #4b5563;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .contact-form button {
+      margin-top: 4px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .avatar-input {
+      display: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        background: #020617;
+        flex-direction: column;
+        padding: 12px 8%;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .btn-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .features-wrapper {
+        padding-inline: 6%;
+      }
+
+      .hero {
+        padding-inline: 6%;
+        padding-top: 50px;
+      }
+
+      .contact-form-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding-inline: 6%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="avatar-huy.jpg" alt="Avatar Nguyễn Minh Huy" class="logo-avatar" id="logoAvatar" />
+      <span>Nguyễn Minh Huy</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#projects">Dự án</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <a href="#contact" class="btn-cta">Liên hệ ngay</a>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+  </header>
+
+  <!-- HERO SECTION / PROFILE HEADER -->
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <div class="profile-avatar">
+        <span id="heroAvatarLetter">H</span>
+        <img src="" alt="Avatar Nguyễn Minh Huy" id="heroAvatarImg" />
+      </div>
+      <h1>Nguyễn Minh Huy</h1>
+      <p class="hero-subinfo">Front-end Developer trẻ, yêu thích thiết kế giao diện web đẹp, đơn giản và dễ sử dụng.</p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">Xem dự án</a>
+        <a href="#contact" class="btn-secondary">Kết nối với tôi</a>
+      </div>
+
+      <div class="social-links">
+        <a href="#projects">Portfolio</a>
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </div>
+
+      <button type="button" class="hero-upload-btn" id="uploadAvatarBtn">Đổi ảnh avatar</button>
+    </div>
+  </section>
+
+  <!-- PROFILE SECTIONS (SKILLS / PROJECTS / CONTACT) -->
+  <section class="features-wrapper" id="skills">
+    <div class="features-title">
+      <h2>Kỹ năng chính</h2>
+      <p>Một vài điểm mạnh của Nguyễn Minh Huy.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">💻</div>
+        <h3>HTML & CSS</h3>
+        <p>Hiểu cấu trúc trang web, tạo layout responsive, làm việc tốt với Flexbox & Grid.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Thiết kế giao diện hiển thị tốt trên điện thoại, máy tính bảng và máy tính bàn.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🎨</div>
+        <h3>UI đơn giản, dễ dùng</h3>
+        <p>Tập trung vào trải nghiệm người dùng, màu sắc dễ nhìn, bố cục rõ ràng.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-wrapper" id="projects">
+    <div class="features-title">
+      <h2>Một số dự án nhỏ</h2>
+      <p>Các bài tập và sản phẩm cá nhân nổi bật.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🌐</div>
+        <h3>Landing Page</h3>
+        <p>Thiết kế trang giới thiệu sản phẩm với header, hero, feature section hoàn chỉnh.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📝</div>
+        <h3>Form đăng ký</h3>
+        <p>Tạo form đăng ký người dùng với các trường cơ bản và giao diện rõ ràng.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📂</div>
+        <h3>Trang profile cá nhân</h3>
+        <p>Trang giới thiệu bản thân, kỹ năng và thông tin liên hệ – chính là trang này.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-wrapper" id="contact">
+    <div class="features-title">
+      <h2>Liên hệ</h2>
+      <p>Nếu bạn muốn trao đổi thêm, có thể liên hệ qua các kênh sau (chỉ là ví dụ):</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">📧</div>
+        <h3>Email</h3>
+        <p>huy.nguyenminh@example.com</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📞</div>
+        <h3>Điện thoại</h3>
+        <p>0123 456 789</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🌍</div>
+        <h3>Địa chỉ</h3>
+        <p>TP. Hồ Chí Minh, Việt Nam</p>
+      </div>
+    </div>
+    
+    <div class="contact-form-wrapper">
+      <div class="contact-note">
+        <p>Bạn có thể điền form bên cạnh. Đây là form minh hoạ dành cho bài tập, dữ liệu sẽ không được gửi đi máy chủ.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <h3>Gửi lời nhắn cho Huy</h3>
+
+        <label for="name">Họ tên</label>
+        <input type="text" id="name" name="name" placeholder="Nhập họ tên của bạn" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Nhập email" required />
+
+        <label for="message">Nội dung</label>
+        <textarea id="message" name="message" rows="4" placeholder="Bạn muốn nhắn gì cho Huy?" required></textarea>
+
+        <button type="submit" class="btn-primary">Gửi ngay</button>
+      </form>
+    </div>
+  </section>
+
+  <input type="file" accept="image/*" id="avatarInput" class="avatar-input" />
+
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 250) {
+        backToTop.classList.add("show");
+      } else {
+        backToTop.classList.remove("show");
+      }
+    });
+
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Cảm ơn bạn đã liên hệ! Đây là form minh hoạ, dữ liệu chưa được gửi đi.");
+        contactForm.reset();
+      });
+    }
+
+    const uploadAvatarBtn = document.getElementById("uploadAvatarBtn");
+    const avatarInput = document.getElementById("avatarInput");
+    const logoAvatar = document.getElementById("logoAvatar");
+    const heroAvatarImg = document.getElementById("heroAvatarImg");
+    const heroAvatarLetter = document.getElementById("heroAvatarLetter");
+
+    if (uploadAvatarBtn && avatarInput) {
+      uploadAvatarBtn.addEventListener("click", function () {
+        avatarInput.click();
+      });
+
+      avatarInput.addEventListener("change", function () {
+        const file = this.files && this.files[0];
+        if (!file) return;
+
+        const imageUrl = URL.createObjectURL(file);
+
+        if (logoAvatar) {
+          logoAvatar.src = imageUrl;
+        }
+
+        if (heroAvatarImg) {
+          heroAvatarImg.src = imageUrl;
+          heroAvatarImg.style.display = "block";
+        }
+
+        if (heroAvatarLetter) {
+          heroAvatarLetter.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
